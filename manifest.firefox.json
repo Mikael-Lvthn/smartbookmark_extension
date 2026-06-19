@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Bookmarks — AI Organizer",
+  "version": "1.0.0",
+  "description": "Automatically categorizes and tags your bookmarks using an AI API of your choice, with fast search, filtering, and bulk cleanup.",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "smart-bookmarks-ai-organizer@example.com",
+      "strict_min_version": "115.0"
+    }
+  },
+
+  "permissions": ["bookmarks", "storage", "unlimitedStorage"],
+
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://openrouter.ai/*",
+    "https://api.anthropic.com/*"
+  ],
+
+  "optional_host_permissions": ["<all_urls>"],
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Smart Bookmarks"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

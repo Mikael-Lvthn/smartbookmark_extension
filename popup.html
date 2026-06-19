@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Bookmarks</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" class="brand-mark" />
+        <span class="brand-name">Smart Bookmarks</span>
+      </div>
+      <button id="openOptions" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-field">
+        <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search bookmarks…" autocomplete="off" aria-label="Search bookmarks" />
+      </div>
+      <select id="sortSelect" class="sort-select" title="Sort by" aria-label="Sort bookmarks">
+        <option value="dateDesc">Newest</option>
+        <option value="dateAsc">Oldest</option>
+        <option value="titleAsc">Title A–Z</option>
+        <option value="category">Category</option>
+      </select>
+    </div>
+
+    <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Filter by category"></div>
+
+    <div class="actions-row">
+      <button id="categorizeAllBtn" class="btn btn-primary">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"></path>
+          <path d="M19 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path>
+        </svg>
+        Categorize all
+      </button>
+      <span id="progressText" class="progress-text" hidden></span>
+    </div>
+    <div id="progressBarTrack" class="progress-track" hidden>
+      <div id="progressBarFill" class="progress-fill"></div>
+    </div>
+
+    <div id="noKeyNotice" class="notice" hidden>
+      <svg class="icon notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span class="notice-body">
+        <strong>No AI provider connected</strong>
+        Add an API key to start auto-categorizing —
+        <button id="noKeyOpenOptions" class="link-btn">open settings</button>
+      </span>
+    </div>
+
+    <div id="bulkBar" class="bulk-bar" hidden>
+      <span id="bulkCount" class="bulk-count">0 selected</span>
+      <div class="bulk-actions">
+        <button id="bulkRecategorize" class="btn btn-ghost">Re-categorize</button>
+        <button id="bulkDelete" class="btn btn-danger">Delete</button>
+        <button id="bulkClear" class="btn btn-ghost">Clear</button>
+      </div>
+    </div>
+
+    <main id="listContainer" class="list-container">
+      <ul id="bookmarkList" class="bookmark-list"></ul>
+      <div id="emptyState" class="empty-state" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <p class="empty-title">No bookmarks here</p>
+        <p class="empty-body">Try a different search or category filter.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="footerCount">Loading…</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

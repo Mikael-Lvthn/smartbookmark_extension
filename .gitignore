@@ -1,0 +1,26 @@
+# Secrets — never commit. Use .env.example as the shared template.
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build / packaging output
+dist/
+build/
+*.zip
+*.crx
+*.pem
+web-ext-artifacts/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

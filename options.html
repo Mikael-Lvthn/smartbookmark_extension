@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Bookmarks — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <img src="icons/icon48.png" alt="" class="page-mark" />
+      <div>
+        <h1>Smart Bookmarks</h1>
+        <p class="page-sub">Connect an AI provider to automatically categorize and tag your bookmarks.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title"><span class="card-tab">1</span> AI provider</h2>
+
+      <label class="field">
+        <span class="field-label">Provider</span>
+        <select id="provider" class="field-input">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="custom">Custom (OpenAI-compatible endpoint)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">API key</span>
+        <div class="key-row">
+          <input id="apiKey" class="field-input" type="password" autocomplete="off" placeholder="Paste your API key" />
+          <button id="toggleKeyVisibility" type="button" class="btn btn-ghost btn-sm">Show</button>
+        </div>
+        <span class="field-hint">Stored locally in your browser only. Sent directly from your browser to the provider you choose above — never to us.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Model</span>
+        <input id="model" class="field-input" type="text" placeholder="e.g. gpt-4o-mini" />
+        <span class="field-hint" id="modelHint"></span>
+      </label>
+
+      <label class="field" id="baseUrlField" hidden>
+        <span class="field-label">API endpoint URL</span>
+        <input id="baseUrl" class="field-input" type="text" placeholder="https://your-provider.example.com/v1/chat/completions" />
+        <span class="field-hint">Must accept an OpenAI-style chat-completions request body and return a compatible response.</span>
+      </label>
+
+      <div class="inline-actions">
+        <button id="testConnectionBtn" class="btn btn-ghost">Test connection</button>
+        <span id="testStatus" class="status-text"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="card-tab">2</span> Categorization behavior</h2>
+
+      <label class="field field-row">
+        <input id="autoCategorize" type="checkbox" />
+        <span>Automatically categorize new bookmarks as you add them</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Batch size</span>
+        <input id="batchSize" class="field-input field-input-sm" type="number" min="1" max="50" />
+        <span class="field-hint">How many bookmarks to send to the AI per request when categorizing in bulk. Lower is more reliable; higher is faster and cheaper.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Seed categories <span class="optional">(optional)</span></span>
+        <textarea id="seedCategories" class="field-input" rows="2" placeholder="Work, Recipes, Finance, Travel"></textarea>
+        <span class="field-hint">Comma-separated starting categories. The AI will still create new ones if nothing fits.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Max categories <span class="optional">(optional)</span></span>
+        <input id="maxCategories" class="field-input field-input-sm" type="number" min="0" placeholder="0 = no limit" />
+      </label>
+    </section>
+
+    <div class="save-row">
+      <button id="saveBtn" class="btn btn-primary">Save settings</button>
+      <span id="saveStatus" class="status-text"></span>
+    </div>
+
+    <p class="footnote">
+      Your bookmark titles and URLs are sent to the AI provider you configure above in order to suggest a category and tags.
+      No data is sent anywhere else. You can clear your API key at any time by emptying the field above and saving.
+    </p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
